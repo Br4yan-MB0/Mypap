@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Base colors */
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    
+    /* Brand colors - Selworkap */
+    --primary: 214 100% 50%; /* Blue #0066FF */
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 214 100% 60%;
+    --primary-dark: 214 100% 40%;
+    
+    --secondary: 165 100% 39%; /* Green #00C48C */
+    --secondary-foreground: 0 0% 100%;
+    --secondary-light: 165 100% 50%;
+    
+    --accent: 13 100% 60%; /* Orange #FF6B35 */
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 13 100% 70%;
+    
+    /* UI colors */
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 214 100% 50%;
+    
+    --radius: 0.75rem;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(214 100% 50%), hsl(214 100% 40%));
+    --gradient-secondary: linear-gradient(135deg, hsl(165 100% 39%), hsl(165 100% 50%));
+    --gradient-hero: linear-gradient(135deg, hsl(214 100% 50%), hsl(165 100% 39%));
+    --gradient-accent: linear-gradient(135deg, hsl(13 100% 60%), hsl(13 100% 70%));
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(214 100% 50% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(214 100% 50% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(214 100% 50% / 0.1);
+    --shadow-xl: 0 20px 25px -5px hsl(214 100% 50% / 0.1);
+    --shadow-glow: 0 0 20px hsl(214 100% 50% / 0.3);
+    
+    /* Animations */
+    --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    
+    --primary: 214 100% 60%;
+    --primary-foreground: 222 47% 11%;
+    --primary-light: 214 100% 70%;
+    --primary-dark: 214 100% 50%;
+    
+    --secondary: 165 100% 50%;
+    --secondary-foreground: 222 47% 11%;
+    --secondary-light: 165 100% 60%;
+    
+    --accent: 13 100% 70%;
+    --accent-foreground: 222 47% 11%;
+    --accent-light: 13 100% 80%;
+    
+    --card: 222 47% 15%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 222 47% 15%;
+    --popover-foreground: 210 40% 98%;
+    
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 214 100% 60%;
+    
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.3);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.4);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.5);
+    --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 0 20px hsl(214 100% 60% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+  
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  @keyframes slideUp {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
